@@ -140,6 +140,7 @@ pub(crate) fn run_app(
         app = app.float_on_open();
     }
     crate::linux::rune_hud::install(&mut app);
+    crate::linux::edge_glow::install(&mut app);
     live_text::install(&mut app, crate::rune_hud::live_text_place);
     // The capture capsule, picker, and ink.
     let _capture_overlays =

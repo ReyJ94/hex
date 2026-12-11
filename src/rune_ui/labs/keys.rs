@@ -117,6 +117,7 @@ pub(super) fn row_key(lab: super::Lab) -> &'static str {
         Feature::MeetingShortcut => "lab-meeting-shortcut",
         Feature::UnifiedCapture => "lab-unified-capture",
         Feature::ClassicIndicator => "lab-classic-indicator",
+        Feature::EdgeGlow => "lab-edge-glow",
         Feature::RiseAndFallSounds => "lab-rise-and-fall-sounds",
         Feature::MeetAppSpeakerNames => "lab-meet-app-speaker-names",
         Feature::KeepBluetoothMicWarm => "lab-keep-bluetooth-mic-warm",

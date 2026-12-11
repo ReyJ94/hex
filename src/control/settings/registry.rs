@@ -784,6 +784,11 @@ pub(super) const KEYS: &[Key] = &[
         "Labs: give the dictation HUD and Hex's other floating panels one smoked Liquid Glass shell with a hairline edge, show the HUD at once when recording starts, and add a hover control that locks a held dictation hands-free and submits it once locked; processing stays stock (macOS)",
     ),
     key(
+        "labs.edge_glow",
+        Kind::Bool,
+        "Labs: while you dictate, a soft light in the desktop theme's border color lines the inside of the focused window's bottom edge, swelling and rippling with your voice, then shimmers until the text is pasted. It follows the focused window on Hyprland and lines the bottom of the display elsewhere, and shows beside the recording indicator, whatever its position (Linux)",
+    ),
+    key(
         "labs.classic_indicator",
         Kind::Bool,
         "Labs: draw the dictation indicator as Hex's classic slim red recording bar, morphing into a small blue or violet orb while transcribing and processing; off, Dot scope draws as usual",

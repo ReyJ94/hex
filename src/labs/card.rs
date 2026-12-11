@@ -112,6 +112,7 @@ impl Feature {
             Self::MeetingShortcut => "Meeting shortcut",
             Self::UnifiedCapture => "Unified capture",
             Self::ClassicIndicator => "Classic indicator",
+            Self::EdgeGlow => "Edge glow",
             Self::RiseAndFallSounds => "Rise and fall sounds",
             Self::MeetAppSpeakerNames => "Google Meet speaker names",
             Self::KeepBluetoothMicWarm => "Keep Bluetooth microphone warm",
@@ -436,6 +437,9 @@ impl Feature {
             Self::MeetingShortcut => "Start or stop recording a meeting with a keyboard shortcut",
             Self::UnifiedCapture => {
                 "One capture bar for screenshots and recordings, a finer crosshair, Shift to annotate, and a Trash target for cards"
+            }
+            Self::EdgeGlow => {
+                "Light the focused window's bottom edge in your theme's color while you speak"
             }
             Self::ClassicIndicator => {
                 "Show Hex's classic slim red recording bar instead of the dot indicator"

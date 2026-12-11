@@ -702,6 +702,9 @@ fn rows(ui: &Ui) -> Vec<Row> {
     }
     rows.push(row(Feature::Appearance, Some(&PANEL)));
     rows.push(row(Feature::ClassicIndicator, Some(&WAVE)));
+    if caps.os == super::platform::Os::Linux {
+        rows.push(row(Feature::EdgeGlow, Some(&WAVE)));
+    }
     rows.push(row(Feature::RiseAndFallSounds, Some(&VOLUME)));
     if caps.meetings {
         rows.push(row(Feature::MeetingShortcut, Some(&KEYBOARD)));

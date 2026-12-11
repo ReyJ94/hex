@@ -1051,6 +1051,17 @@
       "title": "Classic indicator"
     },
     {
+      "added": "2026-12-11",
+      "group": "dictation",
+      "groupTitle": "Dictation",
+      "id": "edge-glow",
+      "oses": [
+        "linux"
+      ],
+      "summary": "Light the focused window's bottom edge in your theme's color while you speak",
+      "title": "Edge glow"
+    },
+    {
       "added": "2026-12-04",
       "group": "dictation",
       "groupTitle": "Dictation",

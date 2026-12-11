@@ -20,6 +20,7 @@ mod bluetooth_warm;
 mod calls;
 mod chinese_output;
 mod classic_indicator;
+mod edge_glow;
 mod cleanup;
 mod cleanup_language;
 mod clipboard_phrase;
@@ -475,6 +476,7 @@ pub(super) fn all_translations() -> impl Iterator<Item = &'static (&'static str,
         .chain(chinese_output::TRANSLATIONS)
         .chain(cohere_v2::TRANSLATIONS)
         .chain(classic_indicator::TRANSLATIONS)
+        .chain(edge_glow::TRANSLATIONS)
         .chain(meet_app::TRANSLATIONS)
         .chain(bluetooth_warm::TRANSLATIONS)
         .chain(dictation_mic::TRANSLATIONS)

@@ -1065,6 +1065,20 @@ mod tests {
     }
 
     #[test]
+    fn the_edge_glow_lab_ships_on_linux_and_is_off_by_default() {
+        let feature = Feature::EdgeGlow;
+        assert_eq!(feature.settings_key(), "labs.edge_glow");
+        assert_eq!(feature.name(), "edge-glow");
+        assert_eq!(feature.title(), "Edge glow");
+        assert_eq!(feature.group(), Group::Dictation);
+        assert_eq!(feature.audience(), Audience::Everyone);
+        assert_eq!(feature.oses(), &[Os::Linux]);
+        assert!(!feature.on(&AppSettings::default()));
+        assert_eq!(Feature::from_name("edge-glow"), Some(feature));
+        assert_eq!(Feature::for_settings_key("labs.edge_glow"), Some(feature));
+    }
+
+    #[test]
     fn the_classic_indicator_lab_ships_on_every_os_and_is_off_by_default() {
         let feature = Feature::ClassicIndicator;
         assert_eq!(feature.settings_key(), "labs.classic_indicator");

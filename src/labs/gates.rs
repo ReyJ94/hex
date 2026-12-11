@@ -477,6 +477,12 @@ pub fn classic_indicator() -> bool {
     feature_on(Feature::ClassicIndicator)
 }
 
+/// Labs › Edge glow: while recording, a glow lines the focused window's
+/// bottom edge (Linux; read at each listener report).
+pub fn edge_glow() -> bool {
+    feature_on(Feature::EdgeGlow)
+}
+
 /// Labs › Rise and fall sounds: dictation plays a saved Rise and fall sound
 /// set instead of Classic keys (every OS; read as each sound plays).
 pub fn rise_and_fall_sounds() -> bool {

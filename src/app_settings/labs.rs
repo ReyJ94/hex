@@ -301,6 +301,10 @@ pub struct LabsSettings {
     /// The dictation HUD draws Hex's classic slim red recording bar and
     /// processing orb instead of Dot scope (Labs › Classic indicator).
     pub classic_indicator: bool,
+    /// While recording, a glow in the desktop theme's border colour lines
+    /// the focused window's bottom edge and moves with the voice (Linux,
+    /// Labs › Edge glow).
+    pub edge_glow: bool,
     /// General › Sounds lists Rise and fall, and a saved choice of it plays
     /// (Labs › Rise and fall sounds); off, it plays Classic keys.
     pub rise_and_fall_sounds: bool,
@@ -719,6 +723,7 @@ impl Default for LabsSettings {
             indicator_follows_mouse: false,
             liquid_glass_hud: false,
             classic_indicator: false,
+            edge_glow: false,
             rise_and_fall_sounds: false,
             voice_isolation: false,
             voice_remote: false,

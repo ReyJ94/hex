@@ -32,6 +32,9 @@ pub(crate) struct LinuxIndicator {
     /// Submitted dictations still being transcribed or pasted, oldest first.
     jobs: VecDeque<u64>,
     next_job: u64,
+    /// This listener's generation for Labs › Edge glow, which shows
+    /// whatever the HUD's position.
+    glow: u64,
 }
 
 impl LinuxIndicator {
@@ -50,6 +53,7 @@ impl LinuxIndicator {
             recording: false,
             jobs: VecDeque::new(),
             next_job: 0,
+            glow: crate::linux::edge_glow::generation(),
         };
         indicator.send(HudEvent::Reset);
         indicator
@@ -91,6 +95,11 @@ impl LinuxIndicator {
             }
         }
         self.recording = recording;
+        self.report_glow();
+    }
+
+    fn report_glow(&self) {
+        crate::linux::edge_glow::report(self.glow, self.recording, !self.jobs.is_empty());
     }
 
     /// The oldest submitted dictation finished: pasted, or failed with why.
@@ -105,6 +114,7 @@ impl LinuxIndicator {
                 HudEvent::JobCompleted { job_id }
             });
         }
+        self.report_glow();
     }
 
     /// Shows `message` as the HUD's failure notice (Labs › Failure
@@ -122,10 +132,12 @@ impl LinuxIndicator {
         if let Some(job_id) = self.jobs.pop_front() {
             self.send(HudEvent::JobCancelled { job_id });
         }
+        self.report_glow();
     }
 
     /// Captured audio while recording, for the level the HUD shows.
     pub(crate) fn meter(&self, samples: &[f32]) {
+        crate::linux::edge_glow::meter(self.glow, samples);
         if let Some(sender) = self.sender() {
             sender.meter(samples);
         }
@@ -135,6 +147,7 @@ impl LinuxIndicator {
 impl Drop for LinuxIndicator {
     fn drop(&mut self) {
         self.send(HudEvent::Reset);
+        crate::linux::edge_glow::report(self.glow, false, false);
     }
 }
 

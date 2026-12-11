@@ -8,6 +8,7 @@ pub(crate) mod clipboard;
 pub(crate) mod context;
 pub(crate) mod dictation;
 pub(crate) mod dictation_helpers;
+pub(crate) mod edge_glow;
 pub(crate) mod gnome_shortcuts;
 pub(crate) mod gsettings;
 pub(crate) mod icons;

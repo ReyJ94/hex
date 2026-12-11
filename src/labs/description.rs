@@ -318,6 +318,9 @@ impl Feature {
             Self::RiseAndFallSounds => {
                 "General › Sounds lists Rise and fall: Soft tone's rising start, a stop falling from A4 to E4 an octave under Soft tone's, and Classic keys' cancel and error, with no done sound. Turning it on changes no sounds until you choose the set; off, a saved Rise and fall plays Classic keys and stays chosen for when it is back on"
             }
+            Self::EdgeGlow => {
+                "While you dictate, a soft light in the desktop theme's border color lines the inside of the focused window's bottom edge, swelling and rippling with your voice, then shimmers until the text is pasted. It follows the focused window on Hyprland and lines the bottom of the display elsewhere, and shows beside the recording indicator, whatever its position (Linux)"
+            }
             Self::ClassicIndicator => {
                 "Draw the dictation indicator as Hex's classic slim red recording bar, morphing into a small blue or violet orb while transcribing and processing; off, the dot indicator draws as usual"
             }
